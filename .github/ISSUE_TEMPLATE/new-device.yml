@@ -1,0 +1,64 @@
+name: Request New Wireless Peripheral
+description: Submit a VID/PID and safe HID/BLE descriptor to add support for a wireless mouse, keyboard, headset, controller, or microphone.
+title: "[Device Request] Brand Model"
+labels: ["device-request", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Privacy Warning
+        **NEVER paste serial numbers (`serialNumber`), Bluetooth MAC addresses, or personal identifiers.**
+
+  - type: input
+    id: model
+    attributes:
+      label: Brand & Exact Model
+      placeholder: "e.g., MCHOSE K87S, Redragon M916 Pro 4K, Logitech G Pro X 2"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Mouse
+        - Keyboard
+        - Headset / Earbuds (TWS)
+        - Controller / Gamepad
+        - Wireless Microphone
+        - Trackball / Tablet / Pen
+        - Speaker / Dock / Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: connections
+    attributes:
+      label: Connection Mode(s) Tested
+      options:
+        - label: USB 2.4 GHz receiver / dongle
+        - label: USB data cable
+        - label: Bluetooth LE
+        - label: Charging dock / base
+
+  - type: input
+    id: env
+    attributes:
+      label: OS & Browser
+      placeholder: "e.g., Windows 11, Chrome 135"
+    validations:
+      required: true
+
+  - type: textarea
+    id: descriptor
+    attributes:
+      label: Safe WebHID Descriptor (VID/PID & collections)
+      description: Run the safe snippet from CONTRIBUTING.md in Chrome/Edge DevTools Console (F12) and paste the JSON here (no serial numbers!).
+      render: json
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Official Software Battery % & Extra Notes
+      description: What percentage did the vendor app show (discharging vs charging)? Is there a public protocol reference?

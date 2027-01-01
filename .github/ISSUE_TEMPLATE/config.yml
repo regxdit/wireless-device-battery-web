@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contributing Guide & Safe Descriptor Snippet
+    url: https://github.com/regxdit/wireless-device-battery-web/blob/main/CONTRIBUTING.md
+    about: Learn how to safely capture your peripheral's HID descriptor or submit a read-only protocol PR.

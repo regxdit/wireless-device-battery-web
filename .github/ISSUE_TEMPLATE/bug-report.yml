@@ -1,0 +1,39 @@
+name: Bug / Incorrect Battery Reading
+description: Report a detection failure, wrong percentage, frozen level, or UI issue on a supported peripheral.
+title: "[Bug] Brand Model — brief summary"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy:** Never paste device serial numbers or Bluetooth MAC addresses.
+
+  - type: input
+    id: model
+    attributes:
+      label: Device Model & Connection
+      placeholder: "e.g., MCHOSE V9 Pro (2.4 GHz dongle)"
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: OS & Browser
+      placeholder: "e.g., Windows 11, Chrome / Edge"
+    validations:
+      required: true
+
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened?
+      description: Include any banner message shown on screen and whether vendor software (M HUB, G HUB, Synapse, iCUE) was closed.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected reading
+      description: What percentage and charging state did the official vendor app show at the same time?

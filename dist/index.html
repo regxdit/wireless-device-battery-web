@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0f12">
+<meta name="description" content="Read battery levels from supported USB and Bluetooth peripherals in your browser. Your readings stay on your device.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self'; style-src 'self'">
+<title>BatteryPeek</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="./bp180.png">
+<link id="favicon" rel="icon" href="./mark.svg">
+<link rel="preload" href="./inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg aria-hidden="true" class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="15" fill="#0d1418"/><g transform="translate(32 32) scale(1) translate(-32 -32)" fill="#49e5ae" fill-rule="evenodd"><path d="M16 14h28a10 10 0 0 1 10 10v16a10 10 0 0 1-10 10H16A10 10 0 0 1 6 40V24a10 10 0 0 1 10-10Zm-4 18q18-24 36 0-18 24-36 0ZM57 25q5 0 5 5v4q0 5-5 5Z"/><circle cx="30" cy="32" r="7"/></g></svg><span>Battery<span class="peek">Peek</span></span></div>
+  <nav>
+    <button data-action="compat" class="quiet" data-tip="compat"><i data-icon="help"></i><span class="wide" data-msg="compat"></span></button>
+    <div class="divider"></div>
+    <div class="select language"><i data-icon="globe"></i><select id="language" data-tip="lang"><option value="en">EN</option><option value="pt">PT</option></select><i data-icon="caret"></i></div>
+    <button data-action="settings" class="icon" data-tip="settings"><i data-icon="settings"></i></button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="toolbar">
+    <h1 id="panel-title"><span data-msg="devices"></span> <span class="count" id="count" aria-live="polite">0</span></h1>
+    <button hidden class="quiet" id="unhide" data-action="unhide" data-msg="unhide"></button>
+    <button hidden class="icon" id="mini" data-action="mini" data-tip="mini"><i data-icon="mini"></i></button>
+    <button hidden class="icon" id="compact" data-action="compact" data-tip="view"><i data-icon="grid"></i></button>
+    <button data-action="add" class="primary" id="add" hidden><i data-icon="plus"></i><span data-msg="add"></span></button>
+  </div>
+  <div id="frame" hidden><a target="_blank" rel="noopener" href="./" data-msg="frame"></a></div>
+  <div id="notice" hidden role="status"><i data-icon="info"></i><div id="message"></div><button id="notice-action" hidden class="link"></button><button data-action="dismiss" class="icon" data-tip="close"><i data-icon="close"></i></button></div>
+  <section id="hero">
+    <div class="hero-copy">
+      <div class="kicker"><i data-icon="battery"></i><span data-msg="batteries"></span></div>
+      <h2 data-msg="connect"></h2>
+      <p data-msg="intro"></p>
+      <div class="buttons connections">
+        <button class="primary" data-action="usb"><i data-icon="usb"></i><span data-msg="connectUsb"></span></button>
+        <button class="secondary" data-action="bluetooth"><i data-icon="bt"></i><span data-msg="connectBT"></span></button>
+      </div>
+      <div class="privacy"><i data-icon="shield"></i><span data-msg="local"></span></div>
+    </div>
+    <aside class="coverage" aria-labelledby="coverage-title">
+      <h2 id="coverage-title" data-msg="coverage"></h2>
+      <ul role="list">
+        <li data-msg="mice"></li>
+        <li data-msg="keyboards"></li>
+        <li data-msg="headsets"></li>
+        <li data-msg="earbuds"></li>
+        <li data-msg="microphones"></li>
+        <li data-msg="gamepads"></li>
+        <li data-msg="speakers"></li>
+        <li data-msg="tablets"></li>
+      </ul>
+      <p data-msg="coverageNote"></p>
+    </aside>
+  </section>
+  <section id="cards" aria-labelledby="panel-title" hidden></section>
+  <div class="privacy" hidden id="cards-note"><i data-icon="shield"></i><span data-msg="local"></span></div>
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title" data-msg="faq"></h2>
+    <details><summary><i data-icon="devices"></i><span data-msg="q1"></span><i data-icon="plus"></i></summary><p data-msg="a1"></p><button class="link" data-action="compat" data-msg="compat"></button></details>
+    <details><summary><i data-icon="search"></i><span data-msg="q2"></span><i data-icon="plus"></i></summary><p data-msg="a2"></p></details>
+    <details><summary><i data-icon="battery"></i><span data-msg="q3"></span><i data-icon="plus"></i></summary><p data-msg="a3"></p></details>
+    <details><summary><i data-icon="lock"></i><span data-msg="q4"></span><i data-icon="plus"></i></summary><p data-msg="a4"></p></details>
+  </section>
+  <noscript>Enable JavaScript to use BatteryPeek. Ative o JavaScript para conectar seus dispositivos.</noscript>
+</main>
+<footer class="wrap"><span>BatteryPeek Web <span class="release">1.0.0</span></span><button data-action="license" data-msg="license" class="link"></button></footer>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button class="icon" data-action="close" data-tip="close"><i data-icon="close"></i></button></div><div id="body"></div></dialog>
+</body>
+</html>

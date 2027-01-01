@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install test-only DOM dependency (outside dist)
+        run: npm install --no-save --no-package-lock linkedom@0.18.12
+
+      - name: Check static isolation, CSP, syntax, and SHA-256 SW manifest
+        run: node tools/check.mjs
+
+      - name: Run unit & protocol test suite (UTC)
+        run: node --test tests/*.test.mjs
+
+      - name: Run timezone regression tests (America/Sao_Paulo & Pacific/Auckland)
+        run: |
+          TZ=America/Sao_Paulo node --test tests/*.test.mjs
+          TZ=Pacific/Auckland node --test tests/*.test.mjs
+
+      - name: Run UI DOM matrix (144 combinations)
+        run: node tests/ui.mjs
+
+      - name: Run full panel-matrix (1,844 simulated scenarios)
+        run: node tests/panel-matrix.mjs
+
+      - name: Run endurance & poll-rate verification
+        run: |
+          node --expose-gc tests/endurance.mjs
+          node tools/poll-rates.mjs
