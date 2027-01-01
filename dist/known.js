@@ -1,4 +1,4 @@
-// Modular 1.0.1 read-only WebHID battery expansion for BatteryPeek Web. GPL-3.0-or-later.
+// Modular 1.0.2 read-only WebHID battery expansion for BatteryPeek Web. GPL-3.0-or-later.
 // Every entry requires an exact VID/PID, verified collection signature, report layout and response check.
 import {level,report,size,matches55} from './protocols.js';
 

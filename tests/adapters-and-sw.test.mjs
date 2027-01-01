@@ -97,8 +97,8 @@ test('offline shell verifies corruption, isolates versions and never intercepts 
  const deleted=[];
  const handlers={},map=new Map(),scope='https://battery.test/';
  const bucket={match:async u=>map.get(u)?.clone(),put:async(u,r)=>map.set(u,r)};
- let online=true;
- const self={registration:{scope,update:async()=>{}},location:new URL(scope),clients:{claim:async()=>{}},addEventListener:(k,f)=>handlers[k]=f};
+ let online=true,skipped=0;
+ const self={registration:{scope,update:async()=>{}},location:new URL(scope),clients:{claim:async()=>{}},skipWaiting:async()=>{skipped++;},addEventListener:(k,f)=>handlers[k]=f};
  runInNewContext(readFileSync('dist/sw.js','utf8'),{self,caches:{open:async()=>bucket,keys:async()=>[...oldKeys,'other-cache'],delete:async n=>deleted.push(n)},crypto,URL,Response,fetch:async u=>{
     assert.ok(online);
     // Static hosting redirects /index.html to / and the worker must reject redirects.
@@ -106,7 +106,7 @@ test('offline shell verifies corruption, isolates versions and never intercepts 
     return new Response(readFileSync('dist/'+(new URL(u).pathname.slice(1)||'index.html')));
  }});
  let job;const waitUntil=p=>job=p;
- handlers.install({waitUntil});await job;handlers.activate({waitUntil});await job;assert.deepEqual(deleted,oldKeys);
+ handlers.install({waitUntil});await job;assert.equal(skipped,1);handlers.activate({waitUntil});await job;assert.deepEqual(deleted,oldKeys);
  const get=async path=>{job=null;handlers.fetch({request:new Request(scope+path),respondWith:waitUntil});return job;};
  online=false;
  assert.match(await (await get('')).text(),/BatteryPeek/);

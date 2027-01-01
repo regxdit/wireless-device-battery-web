@@ -1,4 +1,4 @@
-// Modular Wave 1-8 read-only WebHID battery readers for v1.0.1. GPL-3.0-or-later.
+// Modular Wave 1-8 read-only WebHID battery readers for v1.0.2. GPL-3.0-or-later.
 // Every reader requires a verified VID/PID, collection usage page/usage, report layout, and reply validation.
 import {level,report,size,matches55} from './protocols.js';
 

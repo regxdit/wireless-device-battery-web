@@ -1,4 +1,4 @@
-// Unit & security regression tests for BatteryPeek Web 1.0.1 HID/BLE standards & protocol drivers.
+// Unit & security regression tests for BatteryPeek Web 1.0.2 HID/BLE standards & protocol drivers.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {profile} from '../dist/protocols.js';

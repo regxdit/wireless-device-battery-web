@@ -1,14 +1,14 @@
-# BatteryPeek v1.0.1 — Credits & Protocol References
+# BatteryPeek v1.0.2 — Credits & Protocol References
 
 BatteryPeek is distributed under the **GNU GPL-3.0-or-later** license (see [LICENSE](LICENSE) and `dist/LICENSE.txt`).  
 The Inter font is distributed under the **SIL Open Font License** (`dist/inter-LICENSE.txt`).  
 This site serves its JavaScript modules in source form. No native libraries from third-party projects are bundled.
 
-## Public Protocol & Standards References (v1.0.1)
+## Public Protocol & Standards References (v1.0.2)
 
 All browser-side WebHID, Web Bluetooth, and Web Serial readers in `dist/` are written for Web APIs as strictly read-only adapters based on publicly documented packet formats, report sizes, and open standards. Listing a reference below acknowledges public protocol documentation and does not imply endorsement.
 
-| Reference Source & Revision | License | Scope Used in v1.0.1 |
+| Reference Source & Revision | License | Scope Used in v1.0.2 |
 |---|---|---|
 | [Wireless-Device-Battery-Monitor (BatteryHub), `0b52cbf7`](https://github.com/ferloom/Wireless-Device-Battery-Monitor/tree/0b52cbf77a3dcf62255b8d557134c2c61e344070) | GPL-3.0-or-later | Public protocol documentation for Rapoo, MCHOSE, HyperX, Corsair Bragi/Slipstream, Redragon/Areson/SinoWealth/Evision, Rongyuan, Semico, ATK/VXE/VGN, AULA, Machenike, Darmoshark, Razer FF14/Kraken V3 Pro Serial, SteelSeries, WLMOUSE, Ninjutso, Pulsar, VAXEE, Endgame Gear, Cooler Master, MSI, NZXT, WOBKEY/PMO, JBL, Sony INZONE/PULSE, Keychron, HECATE, XIBERIA, and shared OEM platforms. |
 | [HeadsetControl, `8607b295`](https://github.com/Sapd/HeadsetControl/tree/8607b295be4866fd8b7c1dc2993a82a1eef2d780) | GPL-3.0 | Documented per-PID voltage curves (Logitech G533/G933/G935/G535/G733/G432), ASTRO A50 Gen 5/X, Sony INZONE Buds, Logitech Centurion, Audeze Maxwell, and safety exclusions for audio-interrupting headset modes. |
@@ -25,7 +25,7 @@ All browser-side WebHID, Web Bluetooth, and Web Serial readers in `dist/` are wr
 | [USB HID Power Devices & Usage Tables](https://www.usb.org/hid) | Open Spec | Standard `0x0006:0x0020` and `0x0085` battery/power usages. |
 | [Bluetooth SIG Battery Service 1.1](https://www.bluetooth.com/specifications/specs/battery-service-1-1/) | Open Spec | GATT `0x180F` (`0x2A19`, `0x2BED`, `0x2A1A`, `0x2901`, `0x2904`) and read-only DIS `0x180A` (`0x2A24`, `0x2A29`). |
 
-## Security & Safety Exclusions in v1.0.1
+## Security & Safety Exclusions in v1.0.2
 
 - **Razer 90-byte feature queries:** Restricted strictly to the 88 documented PIDs using each PID's exact transaction ID (zero blind probing).
 - **Audio-interrupting headset modes:** Logitech G435 (`046D:0ADF`/`0ACB`) and Razer remote/updater-mode revisions (`1532:1014`, `0555`, `0A49`, `053A/C`, `054E/50/52`) are explicitly excluded.

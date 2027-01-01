@@ -1,4 +1,4 @@
-// Comprehensive regression, recognition, security, and protocol tests for BatteryPeek Web 1.0.1.
+// Comprehensive regression, recognition, security, and protocol tests for BatteryPeek Web 1.0.2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';

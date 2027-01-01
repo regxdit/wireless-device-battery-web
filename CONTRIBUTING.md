@@ -1,4 +1,4 @@
-# Contributing to BatteryPeek (v1.0.1)
+# Contributing to BatteryPeek (v1.0.2)
 
 Thank you for helping expand safe, accurate, read-only wireless battery monitoring on the Web!
 
@@ -66,7 +66,7 @@ Paste the JSON output into a **[New Device Request](../../issues/new?template=ne
    - Preserve Windows `63`/`64` B numbered report parity (`64`/`65` B total) and `matches55()` for C-Media `0xFF90` headsets.
 2. **Add tests & fixtures:**
    - Add positive + negative descriptor/frame tests in `tests/windows-hidp.test.mjs` (or a new `tests/*.test.mjs`).
-   - Add fixtures in `tools/fixtures-known.mjs` and regenerate `reports/inventory-1.0.1.csv` via `node tools/inventory.mjs reports/inventory-1.0.1.csv reports/matrix-1.0.1.csv`.
+   - Add fixtures in `tools/fixtures-known.mjs` and regenerate `reports/inventory-1.0.2.csv` via `node tools/inventory.mjs reports/inventory-1.0.2.csv reports/matrix-1.0.2.csv`.
    - Document public references in `CREDITS.md`.
 3. **Update Service Worker hashes and run the full verification suite:**
    ```sh

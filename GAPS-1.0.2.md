@@ -1,4 +1,4 @@
-# Prioritized Technical Gaps — BatteryPeek v1.0.1
+# Prioritized Technical Gaps — BatteryPeek v1.0.2
 
 Only devices or transports without a safe, verifiable Web-API reading route are listed here, along with the exact technical limitation and minimal evidence required.
 

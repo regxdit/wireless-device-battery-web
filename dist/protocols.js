@@ -1,10 +1,10 @@
 /*!
-BatteryPeek Web 1.0.1 · GPL-3.0-or-later
+BatteryPeek Web 1.0.2 · GPL-3.0-or-later
 This software is provided without warranty. See LICENSE.txt.
 Copyright belongs to the respective contributors.
 
 Original protocol contributors retain their copyright.
-BatteryPeek Web 1.0.1 includes changes to device discovery, battery reporting and UI.
+BatteryPeek Web 1.0.2 includes changes to device discovery, battery reporting and UI.
 */
 // Battery protocol adapters for WebHID. GPL-3.0-or-later.
 // Frames include the report ID for numbered reports only. Never infer power from transport.

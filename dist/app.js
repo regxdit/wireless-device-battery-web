@@ -241,7 +241,7 @@ function show(key) {
     nick.placeholder=clean(editItem.r.name);
     nick.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();modal.querySelector('[data-action="apply"]')?.click();}});
   }
-  if(key==='license') body.innerHTML='<p>BatteryPeek Web 1.0.1</p><p><a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="inter-LICENSE.txt">Inter</a></p>';
+  if(key==='license') body.innerHTML='<p>BatteryPeek Web 1.0.2</p><p><a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="inter-LICENSE.txt">Inter</a></p>';
   if(key==='add') body.innerHTML='<p>'+t('picker')+'</p>'+$('#hero .buttons').outerHTML+
     (permitted('serial')&&permitted('hid')?'<button class="link" data-action="serial">'+t('serialHint')+'</button>':'');
   if(key==='remove') {
@@ -319,4 +319,17 @@ document.addEventListener('keydown',e=>{
 });
 localize();
 if(globalThis.isSecureContext!==false)monitor.listen();else notice('secure');
-if(window.location?.protocol==='https:'&&'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
+if(window.location?.protocol==='https:'&&'serviceWorker' in navigator){
+  const sw=navigator.serviceWorker,hadController=!!sw.controller;
+  let reloading=false,lastUpdate=Date.now();
+  sw.addEventListener?.('controllerchange',()=>{
+    if(!hadController||reloading||monitor.sessions.size)return;
+    reloading=true;window.location.reload();
+  });
+  sw.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden||navigator.onLine===false||Date.now()-lastUpdate<900000)return;
+      lastUpdate=Date.now();reg?.update?.().catch(()=>{});
+    });
+  }).catch(()=>{});
+}

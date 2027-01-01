@@ -1,4 +1,4 @@
-// Deterministic synthetic test fixtures for BatteryPeek Web 1.0.1 wave routes.
+// Deterministic synthetic test fixtures for BatteryPeek Web 1.0.2 wave routes.
 // Exercises positive descriptor matching, negative page/size rejection, packet decoding, and DOM projection.
 import assert from 'node:assert/strict';
 import {profile} from '../dist/protocols.js';

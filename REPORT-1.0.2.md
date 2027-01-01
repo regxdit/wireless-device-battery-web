@@ -1,12 +1,12 @@
-# Technical Report — BatteryPeek v1.0.1
+# Technical Report — BatteryPeek v1.0.2
 
-**Application:** BatteryPeek (`v1.0.1`)  
+**Application:** BatteryPeek (`v1.0.2`)  
 **License:** GNU GPL-3.0-or-later  
 **Architecture:** 100% static HTTPS web application (`dist/`), zero build step, zero external network requests (`connect-src 'none'`), offline PWA with SHA-256 verified Service Worker cache.
 
 ---
 
-## 1. Core Capabilities (v1.0.1)
+## 1. Core Capabilities (v1.0.2)
 
 - **1,818 verified VID/PID pairs** across wireless mice, mechanical/magnetic keyboards, 2.4 GHz headsets, TWS earbuds, gamepads/controllers, wireless microphones, trackballs, and shared OEM platforms, plus universal routes requiring no closed catalog:
   - **USB HID Standard:** `0x0006:0x0020` (Battery Strength) and `0x0085` (Battery System: `0x64`–`0x67`, `0x42`, `0x44`–`0x45`, `0xD0`–`0xD1`), with ratio calculation only when `RemainingCapacity` and `FullChargeCapacity` share matching units, and strict passive-only handling for digitizers (`Usage Page 0x0D`).
@@ -38,7 +38,7 @@
 
 ## 3. Coverage Breakdown by Category (Zero Duplicates)
 
-Exact totals from `reports/inventory-1.0.1.csv` (**1,818 unique VID/PID pairs**, `0` identification-only rows):
+Exact totals from `reports/inventory-1.0.2.csv` (**1,818 unique VID/PID pairs**, `0` identification-only rows):
 
 | Group | Scope | Verified VID/PID Pairs |
 |---|---|---:|

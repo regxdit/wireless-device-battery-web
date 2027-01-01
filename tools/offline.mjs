@@ -1,4 +1,4 @@
-// Precache verified application assets only. The old worker retains open tabs until closed.
+// Precache verified application assets only, then activate once every SHA-256 matches.
 import {readdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const dir=new URL('../dist/',import.meta.url);
@@ -27,6 +27,7 @@ async function installFile(cache,file){
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const store=await caches.open(key);
   for(let i=0;i<files.length;i+=5)await Promise.all(files.slice(i,i+5).map(file=>installFile(store,file)));
+  await self.skipWaiting?.();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   const previous=(await caches.keys()).filter(n=>/^(?:pulse|batterypeek)-web-[0-9a-f]{16}$/.test(n)&&n!==key);

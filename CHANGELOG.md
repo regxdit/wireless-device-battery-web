@@ -3,6 +3,12 @@
 All notable changes to **BatteryPeek** are documented here.  
 Versioning follows `1.0.0` -> `1.0.1` -> ... -> `1.0.9` -> `1.1.0`.
 
+## [1.0.2]
+
+### Fixed
+- **Automatic PWA Updates (No `Ctrl+Shift+R` Needed):** `dist/sw.js` now calls `self.skipWaiting()` strictly after all 29 assets pass SHA-256 verification during `install`, preventing new releases from stalling in the `waiting` state.
+- **Safe Auto-Reload & Background Update Checks:** `dist/app.js` listens for `controllerchange` and automatically reloads once when no peripheral sessions are active (`monitor.sessions.size === 0`), without ever interrupting live battery monitoring of connected devices. Pinned tabs also check `reg.update()` when returning to foreground (throttled to 15 minutes when online).
+
 ## [1.0.1]
 
 ### Added

@@ -11,7 +11,7 @@
 
 <p>
   <a href="https://batterypeek.pages.dev"><img src="https://img.shields.io/badge/Live%20App-batterypeek.pages.dev-10b981?style=for-the-badge" alt="Open BatteryPeek Web App"></a>
-  <a href="https://github.com/regxdit/wireless-device-battery-web/releases/tag/v1.0.1"><img src="https://img.shields.io/badge/Release-v1.0.1-0f172a?style=for-the-badge" alt="Release v1.0.1"></a>
+  <a href="https://github.com/regxdit/wireless-device-battery-web/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/Release-v1.0.2-0f172a?style=for-the-badge" alt="Release v1.0.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-2563eb?style=for-the-badge" alt="License GPL-3.0"></a>
 </p>
 
@@ -154,10 +154,10 @@ node tests/browser.cjs webkit
 
 ## Documentation
 
-- **[CHANGELOG.md](CHANGELOG.md)** — Release history (`1.0.0` -> `1.0.1`)
+- **[CHANGELOG.md](CHANGELOG.md)** — Release history (`1.0.0` -> `1.0.2`)
 - **[VALIDATION.md](VALIDATION.md)** — Verification commands and test matrix
-- **[REPORT-1.0.1.md](REPORT-1.0.1.md)** — Technical architecture, Windows WebHID fixes, and security model
-- **[GAPS-1.0.1.md](GAPS-1.0.1.md)** — Prioritized list of remaining hardware/platform limitations
+- **[REPORT-1.0.2.md](REPORT-1.0.2.md)** — Technical architecture, Windows WebHID fixes, and security model
+- **[GAPS-1.0.2.md](GAPS-1.0.2.md)** — Prioritized list of remaining hardware/platform limitations
 - **[CREDITS.md](CREDITS.md)** — Public protocol specifications, open-source references, and licenses
 - **[SECURITY.md](SECURITY.md)** — Hardware safety model and private vulnerability reporting
 
