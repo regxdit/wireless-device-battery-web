@@ -1,11 +1,9 @@
-name: Deploy BatteryPeek to GitHub Pages
+name: Deploy BatteryPeek to GitHub Pages (Manual)
 
+# Production hosting runs on Cloudflare Pages (https://batterypeek.pages.dev).
+# Forks or self-hosters who want GitHub Pages can enable Pages -> GitHub Actions
+# and trigger this workflow manually.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'dist/**'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:

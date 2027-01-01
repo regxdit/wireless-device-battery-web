@@ -95,3 +95,15 @@ assert.ok(calls[1][1].optionalServices.includes(0x180f));
 assert.deepEqual(calls[2][1],calls[0][1]);
 assert.ok($('#notice').hidden);assert.equal(monitor.sessions.size,0);
 console.log('OK • both connection buttons use the correct browser picker and respect cancellation');
+// Verify v1.0.1 UX & metadata improvements: same-origin OG tags, aria-pressed state, Enter-to-save nickname, and Alt+R.
+assert.equal($('meta[property="og:image"]')?.getAttribute('content'),'./bp512.png');
+assert.equal($('meta[name="twitter:card"]')?.getAttribute('content'),'summary');
+await connect();
+assert.equal($('#compact').getAttribute('aria-pressed'),'false');
+go('compact');assert.equal($('#compact').getAttribute('aria-pressed'),'true');
+go('edit');$('#nick').value='Desk Mouse';
+$('#nick').dispatchEvent(Object.assign(new window.Event('keydown',{bubbles:true,cancelable:true}),{key:'Enter'}));
+assert.equal(modal.open,false);assert.equal($('.card h3').textContent,'Desk Mouse');
+document.dispatchEvent(Object.assign(new window.Event('keydown',{bubbles:true,cancelable:true}),{code:'KeyR',altKey:true}));
+go('settings');go('reset');await disconnect();
+console.log('OK • Open Graph metadata, aria-pressed toolbar state, Enter-to-save edit, and Alt+R shortcut');

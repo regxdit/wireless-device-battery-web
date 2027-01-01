@@ -128,7 +128,7 @@ progress::-moz-progress-bar{background:var(--color);border-radius:9px}
 
 .parts{font-size:.85rem;color:var(--muted);line-height:1.5;margin-top:6px}
 .card .value .tag{text-align:right;max-width:53%}
-/* 2.0 — compact mode and independent keyboard focus */
+/* Compact mode and independent keyboard focus */
 .toolbar h1{margin-right:auto}
 .toolbar .icon{padding:0;border:1px solid var(--border);background:var(--panel)}
 .toolbar .icon[aria-pressed=true]{color:var(--mint);border-color:#296d5a;background:#152c26}

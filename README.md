@@ -11,7 +11,7 @@
 
 <p>
   <a href="https://batterypeek.pages.dev"><img src="https://img.shields.io/badge/Live%20App-batterypeek.pages.dev-10b981?style=for-the-badge" alt="Open BatteryPeek Web App"></a>
-  <a href="https://github.com/regxdit/wireless-device-battery-web/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-0f172a?style=for-the-badge" alt="Release v1.0.0"></a>
+  <a href="https://github.com/regxdit/wireless-device-battery-web/releases/tag/v1.0.1"><img src="https://img.shields.io/badge/Release-v1.0.1-0f172a?style=for-the-badge" alt="Release v1.0.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-2563eb?style=for-the-badge" alt="License GPL-3.0"></a>
 </p>
 
@@ -34,6 +34,17 @@
 3. Authorize your peripheral once — BatteryPeek reads live battery levels and charging status directly on your device, with optional **Document Picture-in-Picture** mini-window and offline PWA support.
 
 > **Tip:** Close vendor companion software (M HUB, G HUB, Synapse, iCUE, Armoury Crate, etc.) while connecting over USB so the OS does not hold an exclusive handle on the HID interface.
+
+### Keyboard Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Alt + A` | Open **Add device** dialog |
+| `Alt + V` | Cycle layout (**Standard** / **Compact** / **Minimal**) |
+| `Alt + M` | Toggle floating **Document Picture-in-Picture** mini-window |
+| `Alt + R` | Refresh all connected pollable peripherals |
+| `Alt + S` | Open **Settings** |
+| `Enter` | Save device nickname inside the edit dialog |
 
 ---
 
@@ -107,6 +118,7 @@ You **do not need to write code** to help make BatteryPeek support more wireless
 - Try your peripherals at **[https://batterypeek.pages.dev](https://batterypeek.pages.dev)** first.
 - Read **[CONTRIBUTING.md](CONTRIBUTING.md)** for the safe 5-line WebHID descriptor snippet (never shares serial numbers or Bluetooth MAC addresses) and our strictly read-only Pull Request checklist.
 - Submit a **[New Device Request](../../issues/new?template=new-device.yml)** or **[Bug Report](../../issues/new?template=bug-report.yml)** anytime.
+- Participation is governed by our **[Code of Conduct](CODE_OF_CONDUCT.md)**. For security or unsafe hardware write reports, see **[SECURITY.md](SECURITY.md)**.
 
 ---
 
@@ -116,7 +128,7 @@ You **do not need to write code** to help make BatteryPeek support more wireless
 Deploy **only the contents of `dist/`** over HTTPS — no build step required:
 - **Build command:** *(none)*
 - **Build output directory:** `dist`
-- A ready-to-use GitHub Pages workflow is included at [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+- A manual GitHub Pages workflow is included at [`.github/workflows/pages.yml`](.github/workflows/pages.yml) for forks and self-hosters.
 
 ### Running the Verification Suite Locally (Node.js 24)
 After editing any file inside `dist/`, always regenerate `dist/sw.js` (SHA-256 integrity manifest) before running tests:
@@ -142,10 +154,12 @@ node tests/browser.cjs webkit
 
 ## Documentation
 
-- **[VALIDATION.md](VALIDATION.md)** — Verification commands and v1.0.0 test matrix
-- **[REPORT-1.0.0.md](REPORT-1.0.0.md)** — Technical architecture, Windows WebHID fixes, and security model
-- **[GAPS-1.0.0.md](GAPS-1.0.0.md)** — Prioritized list of remaining hardware/platform limitations
+- **[CHANGELOG.md](CHANGELOG.md)** — Release history (`1.0.0` -> `1.0.1`)
+- **[VALIDATION.md](VALIDATION.md)** — Verification commands and test matrix
+- **[REPORT-1.0.1.md](REPORT-1.0.1.md)** — Technical architecture, Windows WebHID fixes, and security model
+- **[GAPS-1.0.1.md](GAPS-1.0.1.md)** — Prioritized list of remaining hardware/platform limitations
 - **[CREDITS.md](CREDITS.md)** — Public protocol specifications, open-source references, and licenses
+- **[SECURITY.md](SECURITY.md)** — Hardware safety model and private vulnerability reporting
 
 ---
 

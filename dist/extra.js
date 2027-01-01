@@ -1,4 +1,4 @@
-// Additional read-only WebHID battery readers for v1.0.0. GPL-3.0-or-later.
+// Additional read-only WebHID battery readers for v1.0.1. GPL-3.0-or-later.
 // Every reader requires a verified VID/PID, collection usage page/usage, and report layout.
 import {level,report,size,matches55} from './protocols.js';
 

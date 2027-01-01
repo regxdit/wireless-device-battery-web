@@ -84,7 +84,8 @@ function showMini(){
 async function openMini(){
   if(mini&&!mini.closed){mini.close();return;}
   mini=await window.documentPictureInPicture.requestWindow({width:390,height:360});
-  mini.addEventListener('pagehide',()=>{mini=null;queued=null;document.dispatchEvent(new Event('visibilitychange'));},{once:true});
+  $('#mini')?.setAttribute('aria-pressed','true');
+  mini.addEventListener('pagehide',()=>{mini=null;queued=null;$('#mini')?.setAttribute('aria-pressed','false');document.dispatchEvent(new Event('visibilitychange'));},{once:true});
   const sheet=mini.document.createElement('link');
   sheet.rel='stylesheet';sheet.href=new URL('./style.css',document.baseURI).href;
   mini.document.head.append(sheet);
@@ -177,9 +178,11 @@ function render() {
   document.body.classList.toggle('minimal',mode==='minimal');
   document.body.classList.toggle('compact',compact);
   $('#compact').hidden=!items.length;
+  $('#compact').setAttribute('aria-pressed',String(mode!=='standard'));
   $('#compact').setAttribute('aria-label',t('view')+' · '+t(mode));
   $('#compact').title=t('view')+' · '+t(mode);
   $('#mini').hidden=!items.length||!window.documentPictureInPicture;
+  $('#mini').setAttribute('aria-pressed',String(!!(mini&&!mini.closed)));
   const has=!!items.length;
   $('#hero').hidden=has;
   {
@@ -233,10 +236,12 @@ function show(key) {
   }
   if(key==='edit'){
     body.innerHTML='<label for="nick">'+t('nickname')+'</label><input id="nick" maxlength="48" autocomplete="off" dir="auto">'+toggle('first','first',editItem.first)+toggle('hide','hide',false)+actions('apply');
-    $('#nick').value=layout.saved.get(editItem.id)?.name||'';
-    $('#nick').placeholder=clean(editItem.r.name);
+    const nick=$('#nick');
+    nick.value=layout.saved.get(editItem.id)?.name||'';
+    nick.placeholder=clean(editItem.r.name);
+    nick.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();modal.querySelector('[data-action="apply"]')?.click();}});
   }
-  if(key==='license') body.innerHTML='<p>BatteryPeek Web 1.0.0</p><p><a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="inter-LICENSE.txt">Inter</a></p>';
+  if(key==='license') body.innerHTML='<p>BatteryPeek Web 1.0.1</p><p><a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="inter-LICENSE.txt">Inter</a></p>';
   if(key==='add') body.innerHTML='<p>'+t('picker')+'</p>'+$('#hero .buttons').outerHTML+
     (permitted('serial')&&permitted('hid')?'<button class="link" data-action="serial">'+t('serialHint')+'</button>':'');
   if(key==='remove') {
@@ -245,6 +250,7 @@ function show(key) {
   }
   if(!modal.open) modal.showModal();
   modal.scrollTop=0;
+  if(key==='edit'){$('#nick')?.focus();$('#nick')?.select?.();}
 }
 for(const el of document.querySelectorAll('[data-icon]')) el.outerHTML=icon(el.dataset.icon);
 $('#frame').hidden=window.top===window.self;
@@ -303,7 +309,12 @@ document.addEventListener('click',e=>{
 window.addEventListener('beforeinstallprompt',e=>{installer=e;});
 document.addEventListener('keydown',e=>{
   if(modal.open||!e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target?.matches?.('input,select,textarea'))return;
-  const el=({'KeyV':$('#compact'),'KeyA':$('#add'),'KeyS':$('[data-action="settings"]')})[e.code];
+  if(e.code==='KeyR'&&monitor.sessions.size){
+    e.preventDefault();
+    for(const s of monitor.sessions.values()) if(s.reader?.read&&!s.busy) monitor.poll(s,true);
+    return;
+  }
+  const el=({'KeyV':$('#compact'),'KeyA':$('#add'),'KeyM':$('#mini'),'KeyS':$('[data-action="settings"]')})[e.code];
   if(el&&!el.hidden){e.preventDefault();el.click();}
 });
 localize();
