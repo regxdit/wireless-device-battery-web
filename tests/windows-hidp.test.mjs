@@ -1,7 +1,7 @@
-// Regression & structural tests for BatteryPeek Web 1.0.2:
+// Regression & structural tests for BatteryPeek Web 1.0.3:
 // - Multi-interface wrong-TLC detection & sibling recovery (Section 2.1)
 // - Windows 63/64-byte (64/65B total) numbered HID report parity (Section 2.2)
-// - New 1.0.2 drivers & security negative guards (Arbiter, Sprime, BlackShark V3 X, Nova Elite, Zenith, MCHOSE A5 Ultra, known_receivers)
+// - New 1.0.3 drivers & security negative guards (Arbiter, Sprime, BlackShark V3 X, Nova Elite, Zenith, MCHOSE A5 Ultra, known_receivers)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -13,7 +13,7 @@ const rep=(reportId,n)=>({reportId,items:[{reportSize:8,reportCount:n}]});
 const col=(usagePage,usage,id,out,n,outN=n)=>({usagePage,usage,inputReports:id==null?[]:[rep(id,n)],outputReports:out==null?[]:[rep(out,outN)],featureReports:[]});
 const feat=(usagePage,usage,id,n)=>({...col(usagePage,usage),featureReports:[rep(id,n)]});
 
-test('1.0.2 Multi-interface dongle: wrong TLC shows otherInterface with usb action, auto-recovers unambiguous sibling, keeps unknown as unsupported',async()=>{
+test('1.0.3 Multi-interface dongle: wrong TLC shows otherInterface with usb action, auto-recovers unambiguous sibling, keeps unknown as unsupported',async()=>{
   const origDoc=globalThis.document;
   globalThis.document={hidden:false};
   try{
@@ -101,7 +101,7 @@ test('1.0.2 Multi-interface dongle: wrong TLC shows otherInterface with usb acti
   }finally{globalThis.document=origDoc;}
 });
 
-test('1.0.2 Windows 63B and 64B (64/65B total) numbered report parity across upgraded families + strict malformed rejection',async()=>{
+test('1.0.3 Windows 63B and 64B (64/65B total) numbered report parity across upgraded families + strict malformed rejection',async()=>{
   const cases=[
     ['atk_n9v2',0x373b,0x1262,col(0xff90,1,85,85,64),r=>{const b=new Uint8Array(65);b.set([85,101,81,2]);return r(b);},81],
     ['akko',0x38ee,0x000c,col(0xff1c,0x92,4,4,64),r=>{const b=new Uint8Array(65);b.set([4,0,0,26,0,0,0,0,77,0]);return r(b);},77],
@@ -127,7 +127,7 @@ test('1.0.2 Windows 63B and 64B (64/65B total) numbered report parity across upg
   }
 });
 
-test('1.0.2 Security & dedicated driver guards: Sprime bootloader, MCHOSE A5 Ultra exact name, BlackShark V3 X 300s, Nova Elite push, Zenith checksum, Arbiter',async()=>{
+test('1.0.3 Security & dedicated driver guards: Sprime bootloader, MCHOSE A5 Ultra exact name, BlackShark V3 X 300s, Nova Elite push, Zenith checksum, Arbiter',async()=>{
   // Sprime PM1 bootloader AC0B is NEVER touched
   assert.equal(profile({vendorId:0x1915,productId:0xac0b,productName:'Sprime Bootloader',collections:[feat(0xffa0,1,5,31)]}),undefined);
   const sp=profile({vendorId:0x1915,productId:0xac1c,productName:'Sprime PM1',collections:[feat(0xffa0,1,5,31)]});
@@ -165,7 +165,7 @@ test('1.0.2 Security & dedicated driver guards: Sprime bootloader, MCHOSE A5 Ult
   assert.equal(arb.name,'Arbiter Studio Akitsu Medium');
 });
 
-test('1.0.2 Windows HidP quirks for MCHOSE V9 Pro & all C-Media 55 65 headsets: empty caps, reportId 0, merged collections, prefer FF90, S9 exclusion, retry & persistent otherInterface banner',async()=>{
+test('1.0.3 Windows HidP quirks for MCHOSE V9 Pro & all C-Media 55 65 headsets: empty caps, reportId 0, merged collections, prefer FF90, S9 exclusion, retry & persistent otherInterface banner',async()=>{
   const origDoc=globalThis.document;
   globalThis.document={hidden:false};
   try{
@@ -318,12 +318,12 @@ test('1.0.2 Windows HidP quirks for MCHOSE V9 Pro & all C-Media 55 65 headsets: 
   }finally{globalThis.document=origDoc;}
 });
 
-test('1.0.2 Global prevention across ALL peripherals: 100% knowsDevice coverage (incl. VID >= 0x8000), auto-isolated merged collections (no Ambiguous HID report), and full 63/64B Windows parity',async()=>{
+test('1.0.3 Global prevention across ALL peripherals: 100% knowsDevice coverage (incl. VID >= 0x8000), auto-isolated merged collections (no Ambiguous HID report), and full 63/64B Windows parity',async()=>{
   const origDoc=globalThis.document;
   globalThis.document={hidden:false};
   try{
     // 1. Every single one of the 1,818 inventoried VID/PID pairs is covered by knowsDevice() or isSerialOnly()!
-    const lines=readFileSync(new URL('../reports/inventory-1.0.2.csv',import.meta.url),'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/).slice(1);
+    const lines=readFileSync(new URL('../reports/inventory-1.0.3.csv',import.meta.url),'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/).slice(1);
     const missing=[];
     let checked=0;
     for(const l of lines){

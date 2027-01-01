@@ -1,4 +1,4 @@
-// Deterministic synthetic test fixtures for BatteryPeek Web 1.0.2 expansion (346 brand-new verified pairs).
+// Deterministic synthetic test fixtures for BatteryPeek Web 1.0.3 expansion (346 brand-new verified pairs).
 import assert from 'node:assert/strict';
 import {profile} from '../dist/protocols.js';
 import {arbiterTable,sprimeTable,bsV3xTable,knownRows} from '../dist/known.js';

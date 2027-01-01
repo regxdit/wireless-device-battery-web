@@ -241,7 +241,7 @@ function show(key) {
     nick.placeholder=clean(editItem.r.name);
     nick.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();modal.querySelector('[data-action="apply"]')?.click();}});
   }
-  if(key==='license') body.innerHTML='<p>BatteryPeek Web 1.0.2</p><p><a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="inter-LICENSE.txt">Inter</a></p>';
+  if(key==='license') body.innerHTML='<p>BatteryPeek Web 1.0.3</p><p><a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="inter-LICENSE.txt">Inter</a></p>';
   if(key==='add') body.innerHTML='<p>'+t('picker')+'</p>'+$('#hero .buttons').outerHTML+
     (permitted('serial')&&permitted('hid')?'<button class="link" data-action="serial">'+t('serialHint')+'</button>':'');
   if(key==='remove') {

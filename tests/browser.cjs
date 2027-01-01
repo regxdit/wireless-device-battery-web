@@ -41,7 +41,8 @@ async function run(engine){
   assert.equal(await page.locator('dialog[open]').count(),1);
   await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('dialog[open]'));
   const text=await page.locator('body').innerText();
-  assert.doesNotMatch(text,/github|discord|ferloom|HeadsetControl|Solaar|OpenRazer|BatteryHub|Ver exemplo/i);
+  assert.doesNotMatch(text,/discord|ferloom|HeadsetControl|Solaar|OpenRazer|BatteryHub|Ver exemplo/i);
+  assert.equal(await page.locator('a[href="https://github.com/regxdit/wireless-device-battery-web"][rel="noopener noreferrer"]').count(),2);
   if(caps.serial&&!caps.hid){
     await page.evaluate(()=>{
       window.asked=0;

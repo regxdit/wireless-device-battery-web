@@ -20,7 +20,7 @@ assert(sw.includes('batterypeek-web-'+digest.digest('hex').slice(0,16)));
 assert.deepEqual(readdirSync(root).sort(),[...files,'sw.js'].sort());
 assert.deepEqual(files.filter(f=>f.endsWith('.txt')),['LICENSE.txt','inter-LICENSE.txt']);
 for(const file of files.filter(f=>/\.(?:js|html|webmanifest|css)$/.test(f))){
-  assert.doesNotMatch(read(file),/github\.com|discord\.(?:gg|com)|ferloom|HeadsetControl|OpenRazer|Solaar|BatteryHub|TaskbarVitals/i,file);
+  assert.doesNotMatch(read(file),/github\.com(?!\/regxdit\/wireless-device-battery-web\b)|discord\.(?:gg|com)|ferloom|HeadsetControl|OpenRazer|Solaar|BatteryHub|TaskbarVitals/i,file);
   assert.doesNotMatch(read(file),/showOpenFilePicker|localhost|127\.0\.0\.1|\.(?:exe|msi|pulse|tar\.gz|zip)\b|data-action="(?:winLink|selectFile|stopLink|demo|pads|padHid)"|\bdownload href/i,file);
 }
 for(const f of JSON.parse(read('manifest.webmanifest')).icons)assert(existsSync(new URL(f.src,root)));

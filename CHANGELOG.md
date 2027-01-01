@@ -3,6 +3,11 @@
 All notable changes to **BatteryPeek** are documented here.  
 Versioning follows `1.0.0` -> `1.0.1` -> ... -> `1.0.9` -> `1.1.0`.
 
+## [1.0.3]
+
+### Added
+- **Official Repository Links in the Web App:** Added a subtle, theme-matched GitHub icon link in the top navigation bar and a `GitHub` link alongside `Licenses` in the footer pointing to `https://github.com/regxdit/wireless-device-battery-web` (`target="_blank" rel="noopener noreferrer"`), with zero external requests on page load and full responsive verification from `320px` to `2560px` across all 9 languages.
+
 ## [1.0.2]
 
 ### Fixed

@@ -95,9 +95,12 @@ assert.ok(calls[1][1].optionalServices.includes(0x180f));
 assert.deepEqual(calls[2][1],calls[0][1]);
 assert.ok($('#notice').hidden);assert.equal(monitor.sessions.size,0);
 console.log('OK • both connection buttons use the correct browser picker and respect cancellation');
-// Verify v1.0.1 UX & metadata improvements: same-origin OG tags, aria-pressed state, Enter-to-save nickname, and Alt+R.
+// Verify UX, metadata & official repository links: same-origin OG tags, repo links, aria-pressed state, Enter-to-save nickname, and Alt+R.
 assert.equal($('meta[property="og:image"]')?.getAttribute('content'),'./bp512.png');
 assert.equal($('meta[name="twitter:card"]')?.getAttribute('content'),'summary');
+const repoLinks=[...document.querySelectorAll('a[href="https://github.com/regxdit/wireless-device-battery-web"]')];
+assert.equal(repoLinks.length,2);
+for(const a of repoLinks){assert.equal(a.getAttribute('target'),'_blank');assert.equal(a.getAttribute('rel'),'noopener noreferrer');}
 await connect();
 assert.equal($('#compact').getAttribute('aria-pressed'),'false');
 go('compact');assert.equal($('#compact').getAttribute('aria-pressed'),'true');

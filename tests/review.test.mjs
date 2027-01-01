@@ -1,4 +1,4 @@
-// BatteryPeek 1.0.2 • synthetic transport and data-quality regressions.
+// BatteryPeek 1.0.3 • synthetic transport and data-quality regressions.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {getEventListeners} from 'node:events';

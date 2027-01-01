@@ -33,7 +33,8 @@ gamepad:'M8 6h8c4 0 5 5 6 12q-1 5-6-1H8q-5 6-6 1C3 11 4 6 8 6M6 12h4M8 10v4M15 1
 device:'M5 2h14v20H5zM11 18h2',
 bolt:'M14 2 4 14h7l-1 8 10-12h-7z',
 pulse:'M2 12h5l3-9 4 18 3-9h5',
-refresh:'M20 7v5h-5M4 17v-5h5M20 12a8 8 0 0 0-14-5M4 12a8 8 0 0 0 14 5'
+refresh:'M20 7v5h-5M4 17v-5h5M20 12a8 8 0 0 0-14-5M4 12a8 8 0 0 0 14 5',
+github:'M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21'
 };
 export function icon(id) {
   return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[id]+'"/></svg>';
